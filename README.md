@@ -33,12 +33,14 @@ Java version required: 1.8+.
 [whitepaper](https://papers.zold.io/wp.pdf) in order to
 understand the concepts behind this API.**
 
-First, you find a wallet in a directory of wallets:
+First, use `java.nio.file.Paths`, `org.cactoos.iterable.Filtered`, and
+`org.cactoos.func.IoCheckedFunc` to find a wallet in a directory of wallets:
 
 ```java
-final Wallets wallets = new WalletsIn(new File("/tmp/wallets"));
+final Wallets wallets = new WalletsIn(Paths.get("/tmp/wallets"));
+final long target = Long.parseUnsignedLong("9999888877776666", 16);
 final Wallet wallet = new Filtered<>(
-    w -> "9999888877776666".equals(w.id()),
+    new IoCheckedFunc<Wallet, Boolean>(w -> w.id() == target),
     wallets
 ).iterator().next();
 ```
